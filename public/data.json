@@ -8,7 +8,6 @@
     {"name": "Citadel Securities", "tier": "S", "category": "Trading"},
     {"name": "Five Rings", "tier": "S", "category": "Trading"},
     {"name": "Jump Trading", "tier": "S", "category": "Trading"},
-    {"name": "Google DeepMind", "tier": "S", "category": "AI"},
     {"name": "Citadel", "tier": "S", "category": "Trading"},
     {"name": "Two Sigma", "tier": "A", "category": "Trading"},
     {"name": "Optiver", "tier": "A", "category": "Trading"},
