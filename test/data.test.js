@@ -16,3 +16,8 @@ test('company names are unique', () => {
   const names = companies.map((company) => company.name.toLowerCase())
   assert.equal(new Set(names).size, names.length)
 })
+
+test('companies are listed in rank order, best tier first', () => {
+  const order = companies.map((company) => tiers.indexOf(company.tier))
+  assert.deepEqual(order, order.toSorted((a, b) => a - b))
+})
