@@ -71,7 +71,6 @@
     {"name": "Brex", "tier": "B", "category": "Product"},
     {"name": "Affirm", "tier": "B", "category": "Product"},
     {"name": "Confluent", "tier": "B", "category": "Product"},
-    {"name": "HashiCorp", "tier": "B", "category": "Product"},
     {"name": "GitLab", "tier": "B", "category": "Product"},
     {"name": "Zoox", "tier": "B", "category": "Product"},
     {"name": "Nuro", "tier": "B", "category": "Product"},
