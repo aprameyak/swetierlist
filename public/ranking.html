@@ -9,14 +9,24 @@
   <script type="module" src="ranking.js"></script>
 </head>
 <body>
-  <main>
-    <nav><a href="/">Tier list</a> <a href="/ranking" aria-current="page">Ranking</a></nav>
-    <h1>SWE Company Ranking</h1>
-    <p>Software engineering companies ranked by pay, engineering reputation and how hard it is to get in. It is opinion, not data.</p>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/">SWE Tier List</a>
+      <nav>
+        <a href="/">Tier list</a>
+        <a href="/ranking" aria-current="page">Ranking</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Ranking</h1>
+    <p class="lede">Software engineering companies ranked by pay, engineering reputation and how hard it is to get in. It is opinion, not data.</p>
+    <div class="filters">
     <input id="search" type="search" placeholder="Search companies" aria-label="Search companies">
     <select id="category" aria-label="Category">
       <option value="">All categories</option>
     </select>
+    </div>
     <ol id="list" class="ranking" aria-live="polite"></ol>
   </main>
 </body>

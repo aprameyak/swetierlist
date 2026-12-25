@@ -16,8 +16,9 @@ function render(data) {
     ...rank(data, search.value, category.value).map((company) => {
       const item = element('li')
       item.append(
-        element('span', `${company.rank}.`, 'rank'),
+        element('span', String(company.rank), 'rank'),
         element('span', company.name),
+        element('span', company.category, 'category'),
         element('span', company.tier, `badge tier-${company.tier}`),
       )
       return item
