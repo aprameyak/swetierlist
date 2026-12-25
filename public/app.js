@@ -2,6 +2,7 @@ import { group } from './group.js'
 
 const list = document.getElementById('list')
 const search = document.getElementById('search')
+const category = document.getElementById('category')
 
 function element(tag, text, className) {
   const node = document.createElement(tag)
@@ -12,7 +13,7 @@ function element(tag, text, className) {
 
 function render(data) {
   list.replaceChildren(
-    ...group(data, search.value).map(({ tier, companies }) => {
+    ...group(data, search.value, category.value).map(({ tier, companies }) => {
       const row = element('section', '', 'row')
       const items = element('ul')
       items.append(...companies.map((company) => element('li', company.name)))
@@ -26,7 +27,10 @@ try {
   const response = await fetch('data.json')
   if (!response.ok) throw new Error(response.status)
   const data = await response.json()
+  const categories = [...new Set(data.companies.map((company) => company.category))].sort()
+  category.append(...categories.map((name) => element('option', name)))
   search.addEventListener('input', () => render(data))
+  category.addEventListener('change', () => render(data))
   render(data)
 } catch {
   list.textContent = 'Could not load the list. Reload to try again.'
