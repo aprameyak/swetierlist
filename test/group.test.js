@@ -9,3 +9,8 @@ test('groups companies in tier order', () => {
   })
   assert.deepEqual(rows.map((row) => row.companies.map((c) => c.name)), [['a'], ['b']])
 })
+
+test('filters by name, ignoring case and spaces', () => {
+  const rows = group({ tiers: ['S'], companies: [{ name: 'Jane Street', tier: 'S' }, { name: 'IBM', tier: 'S' }] }, ' jane ')
+  assert.deepEqual(rows[0].companies.map((c) => c.name), ['Jane Street'])
+})
