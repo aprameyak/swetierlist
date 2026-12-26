@@ -1,3 +1,4 @@
+import { logo } from './logo.js'
 import { rank } from './rank.js'
 
 const list = document.getElementById('list')
@@ -17,6 +18,7 @@ function render(data) {
       const item = element('li')
       item.append(
         element('span', String(company.rank), 'rank'),
+        logo(company.name),
         element('span', company.name),
         element('span', company.tier, `badge tier-${company.tier}`),
       )

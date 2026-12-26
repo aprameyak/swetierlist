@@ -1,5 +1,5 @@
 import { group } from './group.js'
-import { slug } from './slug.js'
+import { logo } from './logo.js'
 
 const list = document.getElementById('list')
 const search = document.getElementById('search')
@@ -10,17 +10,6 @@ function element(tag, text, className) {
   if (text) node.textContent = text
   if (className) node.className = className
   return node
-}
-
-function logo(name) {
-  const image = element('img', '', 'logo')
-  image.alt = ''
-  image.width = 20
-  image.height = 20
-  image.loading = 'lazy'
-  image.onerror = () => image.replaceWith(element('span', name[0], 'logo'))
-  image.src = `logos/${slug(name)}.png`
-  return image
 }
 
 function company({ name }) {
