@@ -18,7 +18,6 @@ function render(data) {
       item.append(
         element('span', String(company.rank), 'rank'),
         element('span', company.name),
-        element('span', company.category, 'category'),
         element('span', company.tier, `badge tier-${company.tier}`),
       )
       return item

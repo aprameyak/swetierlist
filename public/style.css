@@ -60,10 +60,9 @@ input { flex: 1; min-width: 200px; }
 .ranking:empty { display: none; }
 .ranking li { display: grid; grid-template-columns: 36px 1fr 100px 24px; gap: 12px; align-items: center; padding: 10px 16px; }
 .ranking li + li { border-top: 1px solid var(--line); }
-.rank, .category { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank { color: var(--muted); font-variant-numeric: tabular-nums; }
 .rank { text-align: right; }
 .badge { font-weight: 600; text-align: center; color: var(--accent); }
 @media (max-width: 480px) {
   .ranking li { grid-template-columns: 32px 1fr 24px; }
-  .category { display: none; }
 }
