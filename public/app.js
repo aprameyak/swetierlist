@@ -13,10 +13,32 @@ function element(tag, text, className) {
 
 function company({ name }) {
   const item = element('li')
-  item.title = name
+  item.tabIndex = 0
+  item.dataset.name = name
   item.append(logo(name, name))
   return item
 }
+
+const tip = element('div', '', 'tip')
+tip.hidden = true
+document.body.append(tip)
+
+function showTip(event) {
+  const item = event.target.closest('li[data-name]')
+  tip.hidden = !item
+  if (!item) return
+  tip.textContent = item.dataset.name
+  const box = item.getBoundingClientRect()
+  const left = box.left + box.width / 2 - tip.offsetWidth / 2
+  const max = document.documentElement.clientWidth - tip.offsetWidth - 8
+  tip.style.left = `${Math.max(8, Math.min(left, max)) + window.scrollX}px`
+  tip.style.top = `${box.top - tip.offsetHeight - 6 + window.scrollY}px`
+}
+
+list.addEventListener('pointerover', showTip)
+list.addEventListener('focusin', showTip)
+list.addEventListener('pointerleave', () => (tip.hidden = true))
+list.addEventListener('focusout', () => (tip.hidden = true))
 
 function render(data) {
   list.replaceChildren(
