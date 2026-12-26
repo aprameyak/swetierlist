@@ -23,22 +23,30 @@ const tip = element('div', '', 'tip')
 tip.hidden = true
 document.body.append(tip)
 
-function showTip(event) {
-  const item = event.target.closest('li[data-name]')
+function showTip(item) {
   tip.hidden = !item
   if (!item) return
   tip.textContent = item.dataset.name
   const box = item.getBoundingClientRect()
   const left = box.left + box.width / 2 - tip.offsetWidth / 2
   const max = document.documentElement.clientWidth - tip.offsetWidth - 8
+  const above = box.top - tip.offsetHeight - 6
   tip.style.left = `${Math.max(8, Math.min(left, max)) + window.scrollX}px`
-  tip.style.top = `${box.top - tip.offsetHeight - 6 + window.scrollY}px`
+  tip.style.top = `${(above < 0 ? box.bottom + 6 : above) + window.scrollY}px`
 }
 
-list.addEventListener('pointerover', showTip)
-list.addEventListener('focusin', showTip)
-list.addEventListener('pointerleave', () => (tip.hidden = true))
-list.addEventListener('focusout', () => (tip.hidden = true))
+const itemAt = (event) => event.target.closest('li[data-name]')
+const focused = () => list.querySelector('li:focus')
+
+list.addEventListener('pointerover', (event) => showTip(itemAt(event) || focused()))
+list.addEventListener('focusin', (event) => showTip(itemAt(event)))
+list.addEventListener('pointerleave', (event) => {
+  if (event.pointerType !== 'touch') showTip(focused())
+})
+list.addEventListener('focusout', () => showTip(null))
+document.addEventListener('pointerdown', (event) => {
+  if (!list.contains(event.target)) showTip(null)
+})
 
 function render(data) {
   list.replaceChildren(
