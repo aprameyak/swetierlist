@@ -1,4 +1,5 @@
 import { group } from './group.js'
+import { slug } from './slug.js'
 
 const list = document.getElementById('list')
 const search = document.getElementById('search')
@@ -11,12 +12,29 @@ function element(tag, text, className) {
   return node
 }
 
+function logo(name) {
+  const image = element('img', '', 'logo')
+  image.alt = ''
+  image.width = 20
+  image.height = 20
+  image.loading = 'lazy'
+  image.onerror = () => image.replaceWith(element('span', name[0], 'logo'))
+  image.src = `logos/${slug(name)}.png`
+  return image
+}
+
+function company({ name }) {
+  const item = element('li')
+  item.append(logo(name), element('span', name))
+  return item
+}
+
 function render(data) {
   list.replaceChildren(
     ...group(data, search.value, category.value).map(({ tier, companies }) => {
       const row = element('section', '', 'row')
       const items = element('ul')
-      items.append(...companies.map((company) => element('li', company.name)))
+      items.append(...companies.map(company))
       row.append(element('h2', tier, `tier-${tier}`), items)
       return row
     }),
