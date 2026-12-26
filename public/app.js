@@ -2,7 +2,6 @@ import { group } from './group.js'
 import { logo } from './logo.js'
 
 const list = document.getElementById('list')
-const search = document.getElementById('search')
 const category = document.getElementById('category')
 
 function element(tag, text, className) {
@@ -14,13 +13,14 @@ function element(tag, text, className) {
 
 function company({ name }) {
   const item = element('li')
-  item.append(logo(name), element('span', name))
+  item.title = name
+  item.append(logo(name, name))
   return item
 }
 
 function render(data) {
   list.replaceChildren(
-    ...group(data, search.value, category.value).map(({ tier, companies }) => {
+    ...group(data, category.value).map(({ tier, companies }) => {
       const row = element('section', '', 'row')
       const items = element('ul')
       items.append(...companies.map(company))
@@ -36,7 +36,6 @@ try {
   const data = await response.json()
   const categories = [...new Set(data.companies.map((company) => company.category))].sort()
   category.append(...categories.map((name) => element('option', name)))
-  search.addEventListener('input', () => render(data))
   category.addEventListener('change', () => render(data))
   render(data)
 } catch {
